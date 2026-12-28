@@ -2,6 +2,22 @@
 
 All notable changes to ThreadPress. Versions follow [semantic versioning](https://semver.org).
 
+## 1.1.0 (2026-12-28)
+
+ThreadPress no longer has to know a site to export it.
+
+- **Works on any chat site.** When a page is not one of the sites below, click the ThreadPress icon
+  in the browser toolbar (or press `Alt+Shift+E`) and it reads the conversation anyway. It finds the
+  turns from the shapes every chat UI shares: blocks that mark their author, or the repeated blocks
+  of the thread with the two speakers told apart by which side they sit on.
+- **A site redesign no longer breaks the button.** If a site's own adapter finds nothing, the same
+  generic reader takes over instead of the export button disappearing.
+- **Fourteen more sites start by themselves**, with no click needed: Perplexity, Microsoft Copilot
+  (and GitHub Copilot), Le Chat, Qwen, Z.ai, Meta AI, Poe, You.com, HuggingChat, OpenRouter,
+  LMArena, T3 Chat, Duck.ai and Phind.
+- The extension still asks for no standing access to any website. On a site outside the list,
+  nothing runs until you click the icon, and then only in that one tab.
+
 ## 1.0.2 (2026-10-26)
 
 Fixes found by testing on the real Grok and DeepSeek sites:

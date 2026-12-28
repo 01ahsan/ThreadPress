@@ -81,6 +81,9 @@ const manifest = {
     48: 'icons/icon-48.png',
     128: 'icons/icon-128.png',
   },
+  // activeTab + scripting: clicking the icon puts ThreadPress into THAT tab only, so chats on
+  // sites with no adapter still export. No standing access to any site is requested.
+  permissions: ['activeTab', 'scripting'],
   action: {
     default_title: 'ThreadPress',
     default_icon: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png' },

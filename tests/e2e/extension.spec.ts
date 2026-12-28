@@ -96,11 +96,14 @@ for (const [site, fixture, url, count] of SITES) {
   });
 }
 
-test('manifest asks for no permissions', () => {
+test('manifest asks for no standing access to any site', () => {
   const manifest = JSON.parse(readFileSync('dist/extension/manifest.json', 'utf8'));
-  expect(manifest.permissions).toBeUndefined();
+  // activeTab and scripting let the toolbar icon put ThreadPress into the tab the user is looking
+  // at, so chats on sites with no adapter still export. Both act on one tab, after a click.
+  expect(manifest.permissions).toEqual(['activeTab', 'scripting']);
   expect(manifest.host_permissions).toBeUndefined();
   expect(manifest.optional_permissions).toBeUndefined();
+  expect(manifest.optional_host_permissions).toBeUndefined();
 });
 
 test('floating button appears on chat pages only and opens the panel', async () => {
@@ -240,5 +243,37 @@ test('DeepSeek (Oct 2026): icon-only toolbars get the export icon right after Co
   expect(text).toContain(String.raw`$q = -k\nabla T$`);
   expect(text).toContain('[4](https://example.org/heat)');
   expect(text).not.toContain('[-4]');
+  await page.close();
+});
+
+test('nothing runs by itself on a site outside the list', async () => {
+  const page = await context.newPage();
+  const url = 'https://some-other-chat.example/t/56';
+  await page.route('**/*', (route) =>
+    route.request().url() === url
+      ? route.fulfill({
+          contentType: 'text/html; charset=utf-8',
+          body: readFileSync('tests/fixtures/generic/bubbles.html', 'utf8'),
+        })
+      : route.abort(),
+  );
+  await page.goto(url);
+  await page.waitForTimeout(2000);
+
+  // No floating button, and no content script to answer the panel request: on a site ThreadPress
+  // does not list, it stays out of the page until the user clicks the toolbar icon, which is what
+  // grants it access to that one tab (see src/extension/background.ts).
+  await expect(page.locator('threadpress-launcher')).toHaveCount(0);
+  await page.bringToFront();
+  const answered = await worker.evaluate(async () => {
+    const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+    try {
+      await chrome.tabs.sendMessage(tab!.id!, 'threadpress:toggle');
+      return true;
+    } catch {
+      return false;
+    }
+  });
+  expect(answered).toBe(false);
   await page.close();
 });

@@ -3,7 +3,7 @@
 // rarely breaks it, and it collects messages while scrolling, so sites that only keep
 // the visible part of a long chat in the page (virtualised lists) still export fully.
 
-import { siteById, type SiteId } from '../config/sites';
+import { siteById, unknownSite, type SiteConfig, type SiteId } from '../config/sites';
 import { blocksFromElement, blocksFromNodes, type ConvertOptions } from '../ir/from-dom';
 import { inlineText } from '../ir/inline';
 import type { Block, Message, Role } from '../ir/types';
@@ -11,7 +11,8 @@ import { nextFrame, throwIfAborted } from './chunk';
 import type { Adapter, AdapterContext, CollectedMessage, Progress } from './types';
 
 export interface SiteSpec {
-  site: SiteId;
+  /** Omitted by the generic reader, which has no site of its own. */
+  site?: SiteId;
   /** Selectors for the root element of each prompt / answer, most specific first. */
   user: string[];
   assistant: string[];
@@ -50,8 +51,17 @@ interface Found {
   role: Role;
 }
 
-export function createSpecAdapter(spec: SiteSpec, { doc, url }: AdapterContext): Adapter {
-  const site = siteById(spec.site);
+/**
+ * Builds an adapter from a site description. `siteConfig` names the site in the export's metadata;
+ * it is given when a tuned spec is not being used for its own site (the generic reader on a known
+ * site keeps that site's name, and on an unknown site the host stands in for one).
+ */
+export function createSpecAdapter(
+  spec: SiteSpec,
+  { doc, url }: AdapterContext,
+  siteConfig?: SiteConfig,
+): Adapter {
+  const site = siteConfig ?? (spec.site ? siteById(spec.site) : unknownSite(url));
 
   const find = (): Found[] => {
     const tagged = new Map<Element, Role>();

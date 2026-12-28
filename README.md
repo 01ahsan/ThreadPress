@@ -2,7 +2,7 @@
 
 Save your AI chats as files. Free, private, no sign-up.
 
-**Works on:** ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi.
+**Works on:** ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi, Perplexity, Copilot, Le Chat, Qwen, Z.ai, Meta AI, Poe, HuggingChat, OpenRouter, LMArena, T3 Chat, Duck.ai, You.com and Phind — **and on any other chat site** (see below).
 
 **Saves as:** PDF, Word, Markdown, HTML, LaTeX, plain text or JSON. Equations, code, tables and every language stay intact.
 
@@ -30,6 +30,15 @@ That's it: an **Export chat** button now appears on the right edge of every AI c
 2. Click **Load Temporary Add-on…** and select the `manifest.json` file inside the **ThreadPress** folder.
 
 Firefox removes it when Firefox restarts, until ThreadPress is published on Firefox Add-ons. For something that stays, use the bookmark instead: open the [install page](docs/index.html), click **Download raw file**, open the file, and drag the **ThreadPress** button onto your bookmarks bar.
+
+## A site that isn't in the list
+
+ThreadPress can read a conversation without knowing the site. On any other chat page, click the
+**ThreadPress icon in your browser's toolbar** (or press `Alt+Shift+E`). That one click lets
+ThreadPress read that one tab; it never asks for standing access to any site.
+
+The same reader takes over when a listed site redesigns its pages, so an export keeps working
+instead of the button disappearing.
 
 ## Use
 

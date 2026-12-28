@@ -40,7 +40,11 @@ function chatgptTurns(doc: Document): { el: Element; role: 'user' | 'assistant' 
   return out;
 }
 
-export const SPECS: Record<SiteId, SiteSpec> = {
+/**
+ * Tuned descriptions, one per site that needs one. A site in src/config/sites.ts with no entry
+ * here is read by the generic reader (src/adapters/heuristic.ts), which needs no selectors.
+ */
+export const SPECS: Partial<Record<SiteId, SiteSpec>> = {
   chatgpt: {
     site: 'chatgpt',
     // Older layout: role on each message. Current layout (2026): each turn is announced by a

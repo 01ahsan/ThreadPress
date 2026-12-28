@@ -39,3 +39,58 @@ test('Grok (Oct 2026): reading order follows the screen, not the order rows are 
   expect(md).not.toMatch(/\u2060/);
   expect(md).toContain('[Example](https://example.org/pop)');
 });
+
+/** Serves one fixture at `url` and blocks every other request. */
+async function serve(page: import('@playwright/test').Page, url: string, fixture: string) {
+  await page.route('**/*', (r) =>
+    r.request().url() === url
+      ? r.fulfill({
+          contentType: 'text/html; charset=utf-8',
+          body: readFileSync(fixture, 'utf8'),
+        })
+      : r.abort(),
+  );
+  await page.goto(url);
+}
+
+async function exportMarkdown(page: import('@playwright/test').Page): Promise<string> {
+  await page.evaluate(CODE);
+  const panel = page.locator('threadpress-panel');
+  await panel.locator('label.fmt', { hasText: 'Markdown' }).click();
+  const dl = page.waitForEvent('download', { timeout: 60_000 });
+  await panel.getByRole('button', { name: /^Export Markdown$/ }).click();
+  return readFileSync(await (await dl).path(), 'utf8');
+}
+
+test('a site with no adapter: the two speakers are told apart by side of the thread', async ({ page }) => {
+  const url = 'https://some-other-chat.example/t/56';
+  await serve(page, url, 'tests/fixtures/generic/bubbles.html');
+  const md = await exportMarkdown(page);
+
+  const order = ['FIRST QUESTION', 'FIRST ANSWER', 'SECOND QUESTION', 'SECOND ANSWER'].map((s) =>
+    md.indexOf(s),
+  );
+  expect(order.every((at) => at >= 0)).toBe(true);
+  expect([...order].sort((a, b) => a - b)).toEqual(order);
+  expect(md).toContain('## You\n\nFIRST QUESTION');
+  expect(md).toContain('## Assistant\n\nFIRST ANSWER');
+  expect(md).toContain('```python');
+  expect(md).toContain('| Litres | Minutes |');
+  // Nothing from around the conversation.
+  expect(md).not.toMatch(/older thread|half-typed|^Copy$|^Share$/m);
+});
+
+test('a site with no adapter: author marks in the markup are used when there are any', async ({ page }) => {
+  const url = 'https://another-chat.example/c/12';
+  await serve(page, url, 'tests/fixtures/generic/labelled.html');
+  const md = await exportMarkdown(page);
+
+  expect(md).toContain('## You\n\nFIRST QUESTION');
+  expect(md).toContain('FIRST ANSWER: the Earth has a bulge on *both* sides.');
+  expect(md.match(/^## /gm)?.length).toBe(2);
+  // Reasoning is kept, but as its own section, not mixed into the answer.
+  expect(md).toContain('Recall the tidal bulge');
+  // Screen-reader author labels, timestamps and the copy button are not part of a message.
+  expect(md).not.toMatch(/said:|09:40|^Copy$/m);
+  expect(md).not.toContain('private other chat');
+});

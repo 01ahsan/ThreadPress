@@ -11,7 +11,30 @@ body:
     id: site
     attributes:
       label: Which site?
-      options: [ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi]
+      options:
+        [
+          ChatGPT,
+          Claude,
+          Gemini,
+          Grok,
+          DeepSeek,
+          Kimi,
+          Perplexity,
+          Copilot,
+          Le Chat,
+          Qwen,
+          Z.ai,
+          Meta AI,
+          Poe,
+          HuggingChat,
+          OpenRouter,
+          LMArena,
+          T3 Chat,
+          Duck.ai,
+          You.com,
+          Phind,
+          Another site,
+        ]
     validations:
       required: true
   - type: textarea

@@ -1,6 +1,6 @@
 # ThreadPress privacy policy
 
-_Last updated: 25 October 2026_
+_Last updated: 28 December 2026_
 
 ThreadPress collects no data. Everything it does happens inside your browser, on your device.
 
@@ -20,7 +20,11 @@ The files you export are saved only where your browser saves downloads. Image li
 
 ## Permissions
 
-The browser extension asks for no permissions. It runs only on the supported chat sites (chatgpt.com, chat.openai.com, claude.ai, gemini.google.com, grok.com, x.com/i/grok, chat.deepseek.com, kimi.com, kimi.moonshot.cn) so it can read the conversation you are exporting.
+The browser extension asks for no standing access to any website.
+
+It starts by itself only on the chat sites it knows (chatgpt.com, chat.openai.com, claude.ai, gemini.google.com, grok.com, x.com/i/grok, chat.deepseek.com, kimi.com, kimi.moonshot.cn, perplexity.ai, copilot.microsoft.com, github.com/copilot, chat.mistral.ai, chat.qwen.ai, chat.z.ai, meta.ai, poe.com, you.com, huggingface.co/chat, openrouter.ai/chat, lmarena.ai, t3.chat, duck.ai, phind.com), so it can read the conversation you are exporting.
+
+On any other site, nothing runs until you click the ThreadPress icon in the toolbar. That click (the `activeTab` permission) lets ThreadPress read the one tab you clicked it on, for as long as you stay on that page. It gets no access to your other tabs, and none to that site next time.
 
 ## Bug reports
 

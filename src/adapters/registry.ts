@@ -1,16 +1,30 @@
 import { siteForUrl, ISSUES_URL, type SiteId } from '../config/sites';
 import { VERSION } from '../version';
+import { GENERIC_SPEC } from './heuristic';
 import { SPECS } from './sites';
 import { createSpecAdapter } from './spec';
 import type { Adapter, AdapterContext } from './types';
 
+/**
+ * The reader for the current page:
+ *   1. the site's own adapter, when it finds messages;
+ *   2. otherwise the generic reader (a layout that changed, or a site with no adapter), keeping
+ *      the site's name in the export when the site is a known one;
+ *   3. null when the page holds no conversation at all.
+ */
 export function adapterFor(ctx: AdapterContext): Adapter | null {
   const site = siteForUrl(ctx.url);
-  return site ? createSpecAdapter(SPECS[site.id], ctx) : null;
+  const spec = site ? SPECS[site.id] : undefined;
+  const tuned = spec ? createSpecAdapter(spec, ctx) : null;
+  if (tuned && tuned.count() > 0) return tuned;
+  const generic = createSpecAdapter(GENERIC_SPEC, ctx, site);
+  if (generic.count() > 0) return generic;
+  return tuned;
 }
 
 export function adapterForSite(id: SiteId, ctx: AdapterContext): Adapter {
-  return createSpecAdapter(SPECS[id], ctx);
+  const spec = SPECS[id];
+  return spec ? createSpecAdapter(spec, ctx) : createSpecAdapter(GENERIC_SPEC, ctx);
 }
 
 /**

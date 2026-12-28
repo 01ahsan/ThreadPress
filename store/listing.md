@@ -19,7 +19,7 @@ Save AI chats as PDF, Word, Markdown and more, with equations and code intact. F
 
 ThreadPress saves your AI conversations as clean, readable files.
 
-Works with ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi.
+Works with ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi, Perplexity, Copilot, Le Chat, Qwen, Z.ai, Meta AI, Poe and more. On any other chat site, click the ThreadPress icon in the toolbar and it reads that page too.
 
 • Export the whole chat, chosen messages, or a single answer from its own toolbar
 • PDF, Word (.docx), Markdown, HTML, LaTeX, plain text and JSON
@@ -29,7 +29,8 @@ Works with ChatGPT, Claude, Gemini, Grok, DeepSeek and Kimi.
 
 Private by design
 • Works entirely in your browser: no account, no tracking, no ads
-• Makes no network requests and asks for no permissions
+• Makes no network requests, and asks for no standing access to any website
+• On sites outside the list it reads only the one tab you clicked it on
 • Never includes your name, email or other chats in exported files
 
 Free and open source (MIT): https://github.com/01ahsan/ThreadPress
